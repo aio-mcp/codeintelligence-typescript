@@ -30,7 +30,7 @@ dotnet tool update --global AIO.Core
 Install the Code Intelligence plugin and the TypeScript language plugin once:
 
 ```bash
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.1.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.2.0 --grant --trust
 aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.TypeScript@1.0.0 --grant --trust
 ```
 
@@ -83,7 +83,7 @@ You can also check installed plugin status with `get_platform_status`, or inspec
 |---|---|
 | .NET SDK / runtime | .NET 10 |
 | AIO MCP CLI | `aio-mcp` (`AIO.Core`) with NuGet plugin source support |
-| AIO Code Intelligence plugin | `aio.code-intelligence` `1.1.0` or later |
+| AIO Code Intelligence plugin | `aio.code-intelligence` `1.2.0` or later |
 | TypeScript compiler (for diagnostics) | Local `typescript` devDependency in `node_modules` or `tsc` on `PATH` |
 | Node.js (for diagnostics) | Node.js 18 or later |
 | Supported file extensions | `.ts`, `.tsx`, `.mts`, `.cts` |
