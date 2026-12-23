@@ -4,8 +4,8 @@ using AioMcp.Plugins.CodeIntelligence.Sdk.Tokenisation;
 namespace AioMcp.Plugins.CodeIntelligence.TypeScript
 {
     /// <summary>
-    /// Registers TypeScript keywords, primitive type keywords, string literals and comment forms with
-    /// the AIO Code Intelligence tokeniser.
+    /// Registers TypeScript and JavaScript keywords, primitive type keywords, JSX-safe string
+    /// literals, template literals and comment forms with the AIO Code Intelligence tokeniser.
     /// </summary>
     public sealed class TypeScriptSyntaxContributor : ISyntaxContributor
     {
@@ -108,11 +108,47 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript
 
         private static void RegisterLiteralsAndComments(ISyntaxRegistration registration)
         {
-            registration.RegisterStringType('"');
-            registration.RegisterStringType('\'');
+            // Backtick template literals keep built-in multiline/escaped scanning.
             registration.RegisterStringType('`');
+
+            // JSX text may contain unpaired quotes such as "Don't" or a lone double quote.
+            // Standard JS strings close on the same line; when no closing quote exists before a
+            // line break, emit just the quote character as a token so JSX markup continues scanning
+            // instead of swallowing code, braces or closing tags.
+            registration.AddCustomStringReader("\"", static (source, contentStart) =>
+                ReadQuotedLiteralOrFallback(source, contentStart, '"'));
+            registration.AddCustomStringReader("'", static (source, contentStart) =>
+                ReadQuotedLiteralOrFallback(source, contentStart, '\''));
             registration.RegisterLineComment("//");
             registration.RegisterBlockComment("/*", "*/");
+        }
+
+        private static int ReadQuotedLiteralOrFallback(ReadOnlySpan<char> source, int contentStart, char quote)
+        {
+            var index = contentStart;
+            while (index < source.Length)
+            {
+                var c = source[index];
+                if (c == '\\')
+                {
+                    index += index + 1 < source.Length ? 2 : 1;
+                    continue;
+                }
+
+                if (c == quote)
+                {
+                    return index + 1;
+                }
+
+                if (c == '\n' || c == '\r')
+                {
+                    return contentStart;
+                }
+
+                index++;
+            }
+
+            return contentStart;
         }
     }
 }

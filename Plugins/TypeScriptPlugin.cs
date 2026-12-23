@@ -1,7 +1,9 @@
 using System.Linq;
 using AIO.Sdk;
 using AIO.Sdk.Categories;
+using AioMcp.Plugins.CodeIntelligence.Sdk.Frameworks;
 using AioMcp.Plugins.CodeIntelligence.TypeScript.Capabilities;
+using AioMcp.Plugins.CodeIntelligence.TypeScript.Frameworks;
 using AioMcp.Plugins.CodeIntelligence.TypeScript.Skills;
 
 namespace AioMcp.Plugins.CodeIntelligence.TypeScript
@@ -58,6 +60,27 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript
             foreach (var skill in skills)
             {
                 builder.AddSkill(skill);
+            }
+
+            IFrameworkContributor[] frameworks =
+            [
+                new ReactFrameworkContributor(),
+                new NextJsFrameworkContributor(),
+                new VueFrameworkContributor(),
+                new NuxtFrameworkContributor(),
+                new AngularFrameworkContributor(),
+                new SolidJsFrameworkContributor(),
+                new SvelteFrameworkContributor(),
+                new AstroFrameworkContributor(),
+                new PreactFrameworkContributor(),
+                new EmberFrameworkContributor(),
+                new QwikFrameworkContributor(),
+                new RemixFrameworkContributor(),
+                new LitFrameworkContributor()
+            ];
+            foreach (var framework in frameworks)
+            {
+                builder.AddFramework(framework);
             }
         }
     }

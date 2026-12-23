@@ -16,7 +16,7 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript.Tests
 
             ILanguageFileExtensionHandler languageHandler = handler;
             Assert.Equal("typescript", languageHandler.LanguageId);
-            Assert.Equal([".ts", ".tsx", ".mts", ".cts"], handler.GetSupportedExtensions());
+            Assert.Equal([".ts", ".tsx", ".mts", ".cts", ".jsx", ".js", ".mjs", ".cjs"], handler.GetSupportedExtensions());
         }
     }
 }

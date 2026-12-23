@@ -47,24 +47,64 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript.Capabilities
         private static readonly (string Package, string Label)[] FrameworkDetectors =
         [
             ("react", "react"),
-            ("react-dom", "react-dom"),
+            ("react-dom", "react"),
             ("vue", "vue"),
             ("@angular/core", "angular"),
             ("svelte", "svelte"),
-            ("next", "next"),
+            ("@sveltejs/kit", "svelte"),
+            ("next", "nextjs"),
             ("nuxt", "nuxt"),
             ("@nestjs/core", "nestjs"),
             ("express", "express"),
             ("fastify", "fastify"),
             ("koa", "koa"),
             ("astro", "astro"),
-            ("solid-js", "solid"),
+            ("solid-js", "solidjs"),
+            ("@solidjs/start", "solidjs"),
             ("preact", "preact"),
             ("lit", "lit"),
+            ("lit-element", "lit"),
+            ("@builder.io/qwik", "qwik"),
+            ("@builder.io/qwik-city", "qwik"),
+            ("ember-source", "ember"),
+            ("ember-cli", "ember"),
+            ("@remix-run/react", "remix"),
+            ("@remix-run/node", "remix"),
+            ("@remix-run/dev", "remix"),
             ("electron", "electron"),
             ("vite", "vite"),
             ("webpack", "webpack")
         ];
+
+        private static readonly (string FileNameOrPrefix, string Label)[] FrameworkConfigDetectors =
+        [
+            ("angular.json", "angular"),
+            ("next.config.", "nextjs"),
+            ("nuxt.config.", "nuxt"),
+            ("svelte.config.", "svelte"),
+            ("astro.config.", "astro"),
+            ("remix.config.", "remix"),
+            ("solid.config.", "solidjs"),
+            ("ember-cli-build.js", "ember"),
+            (".ember-cli", "ember")
+        ];
+
+        private static readonly Dictionary<string, string> FrameworkSkillMap = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["react"] = "react-engineering",
+            ["nextjs"] = "nextjs-engineering",
+            ["vue"] = "vue-engineering",
+            ["nuxt"] = "nuxt-engineering",
+            ["angular"] = "angular-engineering",
+            ["solidjs"] = "solidjs-engineering",
+            ["svelte"] = "svelte-engineering",
+            ["astro"] = "astro-engineering",
+            ["preact"] = "preact-engineering",
+            ["ember"] = "ember-engineering",
+            ["qwik"] = "qwik-engineering",
+            ["remix"] = "remix-engineering",
+            ["lit"] = "lit-engineering"
+        };
 
         /// <summary>Describes the TypeScript project inspection capability.</summary>
         public CapabilityDescriptor Describe() => new()
@@ -72,9 +112,9 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript.Capabilities
             Id = CapabilityId,
             Name = "Inspect TypeScript Project",
             Description =
-                "Reads TypeScript project metadata: package.json and tsconfig.json files (including JSONC comments), " +
-                "compiler options, scripts, dependencies, workspaces/monorepos, test framework detection, ESLint/Prettier " +
-                "configuration and lockfiles.",
+                "Reads TypeScript/JavaScript project metadata: package.json and tsconfig.json files (including JSONC comments), " +
+                "compiler options, scripts, dependencies, workspaces/monorepos, per-directory framework and framework-skill detection, test framework detection, " +
+                "ESLint/Prettier configuration and lockfiles.",
             Tags = ["file.read", "typescript", "node", "npm", "project", "metadata", "diagnostics"],
             Categories = ["typescript", "software.typescript-engineering", "codeintelligence"],
             Inputs = ["project"],
@@ -443,6 +483,30 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript.Capabilities
                 }
             }
 
+            foreach (var (pattern, label) in FrameworkConfigDetectors)
+            {
+                try
+                {
+                    var matched = pattern.EndsWith('.')
+                        ? Directory.EnumerateFiles(directory, pattern + "*", SearchOption.TopDirectoryOnly).Any()
+                        : File.Exists(Path.Combine(directory, pattern));
+                    if (matched)
+                    {
+                        frameworks.Add(label);
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                }
+            }
+
+            var frameworkSkills = frameworks
+                .Where(FrameworkSkillMap.ContainsKey)
+                .Select(label => FrameworkSkillMap[label])
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(skill => skill, StringComparer.Ordinal)
+                .ToList();
+
             var hasTestScript = scripts.Any(pair => pair.Key.Equals("test", StringComparison.OrdinalIgnoreCase));
             var isTestProject = testFrameworks.Count > 0 || (hasTestScript && HasTestPath(directory));
             var hasTypeScriptDependency = dependencyNames.Contains("typescript");
@@ -497,6 +561,9 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript.Capabilities
                 ["frameworks"] = new JsonArray(frameworks
                     .OrderBy(label => label, StringComparer.Ordinal)
                     .Select(label => (JsonNode?)label)
+                    .ToArray()),
+                ["frameworkSkills"] = new JsonArray(frameworkSkills
+                    .Select(skill => (JsonNode?)skill)
                     .ToArray()),
                 ["hasTypeScriptDependency"] = hasTypeScriptDependency,
                 ["typescriptVersion"] = typescriptVersion,
@@ -766,6 +833,37 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript.Capabilities
                     .Distinct(StringComparer.OrdinalIgnoreCase)
                     .OrderBy(path => path, StringComparer.Ordinal)
                     .ToList();
+                var frameworkProjects = new SortedDictionary<string, SortedSet<string>>(StringComparer.OrdinalIgnoreCase);
+                foreach (var project in projects)
+                {
+                    var projectPath = project["path"]?.GetValue<string>();
+                    if (string.IsNullOrWhiteSpace(projectPath) || project["frameworks"] is not JsonArray frameworks)
+                    {
+                        continue;
+                    }
+
+                    foreach (var frameworkNode in frameworks)
+                    {
+                        if (frameworkNode is not JsonValue value || !value.TryGetValue<string>(out var framework))
+                        {
+                            continue;
+                        }
+
+                        if (!frameworkProjects.TryGetValue(framework, out var owners))
+                        {
+                            owners = new SortedSet<string>(StringComparer.Ordinal);
+                            frameworkProjects[framework] = owners;
+                        }
+
+                        owners.Add(projectPath);
+                    }
+                }
+
+                var frameworkProjectsJson = new JsonObject();
+                foreach (var (framework, owners) in frameworkProjects)
+                {
+                    frameworkProjectsJson[framework] = new JsonArray(owners.Select(path => (JsonNode?)path).ToArray());
+                }
 
                 return new JsonObject
                 {
@@ -776,7 +874,8 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript.Capabilities
                     ["prettierConfigs"] = ToJsonArray(_prettierConfigs),
                     ["editorConfig"] = _editorConfig,
                     ["tsconfigFiles"] = new JsonArray(tsconfigFiles.Select(path => (JsonNode?)path).ToArray()),
-                    ["packageJsonFiles"] = new JsonArray(packageJsonFiles.Select(path => (JsonNode?)path).ToArray())
+                    ["packageJsonFiles"] = new JsonArray(packageJsonFiles.Select(path => (JsonNode?)path).ToArray()),
+                    ["frameworkProjects"] = frameworkProjectsJson
                 };
             }
 

@@ -9,8 +9,8 @@ namespace AioMcp.Plugins.CodeIntelligence.TypeScript
         /// <summary>Gets the stable language identifier used in TypeScript event names.</summary>
         public string LanguageId => "typescript";
 
-        /// <summary>Returns the TypeScript file extension patterns handled by this module.</summary>
-        /// <returns>The extensions <c>.ts</c>, <c>.tsx</c>, <c>.mts</c> and <c>.cts</c>.</returns>
-        public IReadOnlyList<string> GetSupportedExtensions() => [".ts", ".tsx", ".mts", ".cts"];
+        /// <summary>Returns the TypeScript, JavaScript and JSX file extension patterns handled by this module.</summary>
+        /// <returns>The extensions <c>.ts</c>, <c>.tsx</c>, <c>.mts</c>, <c>.cts</c>, <c>.jsx</c>, <c>.js</c>, <c>.mjs</c> and <c>.cjs</c>.</returns>
+        public IReadOnlyList<string> GetSupportedExtensions() => [".ts", ".tsx", ".mts", ".cts", ".jsx", ".js", ".mjs", ".cjs"];
     }
 }

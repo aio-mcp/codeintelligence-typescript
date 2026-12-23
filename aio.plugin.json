@@ -1,8 +1,8 @@
 {
   "id": "aio.code-intelligence.typescript",
   "name": "AIO Code Intelligence — TypeScript",
-  "version": "1.0.0",
-  "description": "TypeScript language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, project inspection, structured compiler diagnostics and focused TypeScript engineering guidance.",
+  "version": "1.1.0",
+  "description": "TypeScript/JavaScript language support and engineering skills for AIO Code Intelligence: syntax rules, declarative grammar including JSX/TSX, symbols, edits, project inspection, structured diagnostics, framework knowledge/skills/capabilities and focused TypeScript engineering guidance.",
   "publisher": "aio-plugins",
   "sdkVersion": "1.0.0",
   "entryAssembly": "AioMcp.Plugins.CodeIntelligence.TypeScript.dll",
@@ -10,21 +10,48 @@
   "dependencies": [
     {
       "id": "aio.code-intelligence",
-      "version": ">=1.1.0",
+      "version": ">=1.3.1",
       "optional": false
     }
   ],
   "permissions": [
     "FileSystemRead",
+    "FileSystemWrite",
     "ProcessExecution"
   ],
   "contributions": {
     "categories": [
-      "software.typescript-engineering"
+      "software.typescript-engineering",
+      "software.react-engineering",
+      "software.nextjs-engineering",
+      "software.vue-engineering",
+      "software.nuxt-engineering",
+      "software.angular-engineering",
+      "software.solidjs-engineering",
+      "software.svelte-engineering",
+      "software.astro-engineering",
+      "software.preact-engineering",
+      "software.ember-engineering",
+      "software.qwik-engineering",
+      "software.remix-engineering",
+      "software.lit-engineering"
     ],
     "capabilities": [
       "codeintelligence.typescript.project.inspect",
-      "codeintelligence.typescript.diagnostics"
+      "codeintelligence.typescript.diagnostics",
+      "codeintelligence.react.component.create",
+      "codeintelligence.nextjs.component.create",
+      "codeintelligence.vue.component.create",
+      "codeintelligence.nuxt.component.create",
+      "codeintelligence.angular.component.create",
+      "codeintelligence.solidjs.component.create",
+      "codeintelligence.svelte.component.create",
+      "codeintelligence.astro.component.create",
+      "codeintelligence.preact.component.create",
+      "codeintelligence.ember.component.create",
+      "codeintelligence.qwik.component.create",
+      "codeintelligence.remix.component.create",
+      "codeintelligence.lit.component.create"
     ],
     "skills": [
       "typescript-engineering",
@@ -48,7 +75,20 @@
       "typescript-code-quality",
       "typescript-security",
       "typescript-build-and-ci",
-      "typescript-technical-debt"
+      "typescript-technical-debt",
+      "react-engineering",
+      "nextjs-engineering",
+      "vue-engineering",
+      "nuxt-engineering",
+      "angular-engineering",
+      "solidjs-engineering",
+      "svelte-engineering",
+      "astro-engineering",
+      "preact-engineering",
+      "ember-engineering",
+      "qwik-engineering",
+      "remix-engineering",
+      "lit-engineering"
     ]
   }
 }

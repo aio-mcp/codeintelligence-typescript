@@ -7,18 +7,15 @@
         <RootNamespace>AioMcp.Plugins.CodeIntelligence.TypeScript</RootNamespace>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <PackageId>AioMcp.Plugins.CodeIntelligence.TypeScript</PackageId>
-        <Version>1.0.0</Version>
+        <Version>1.1.0</Version>
         <Title>AIO Code Intelligence — TypeScript</Title>
-        <Description>TypeScript language module and engineering skills for AIO Code Intelligence: syntax rules, declarative grammar, symbols, targeted context, precision edits, project inspection, structured diagnostics and 22 TypeScript engineering skills.</Description>
-        <Authors>aio-mcp</Authors>
-        <Company>aio-mcp</Company>
-        <Product>AIO Code Intelligence</Product>
-        <PackageTags>aio;mcp;code-intelligence;typescript;javascript;node;language;plugin;skills;diagnostics;testing;performance</PackageTags>
+        <Description>TypeScript language module and engineering skills for AIO Code Intelligence: syntax rules, declarative grammar including JSX/TSX, symbols, targeted context, precision edits, project inspection, structured diagnostics, framework knowledge/skills/capabilities for React, Next.js, Vue, Nuxt, Angular, SolidJS, Svelte, Astro and more, and TypeScript engineering skills.</Description>
+        <PackageTags>aio;mcp;code-intelligence;typescript;javascript;jsx;tsx;react;vue;angular;solidjs;svelte;nextjs;nuxt;astro;framework;language;plugin;skills;diagnostics;testing;performance</PackageTags>
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/aio-mcp/codeintelligence-typescript</RepositoryUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-        <FileVersion>1.0.0.0</FileVersion>
+        <AssemblyVersion>1.1.0.0</AssemblyVersion>
+        <FileVersion>1.1.0.0</FileVersion>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -39,7 +36,7 @@
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' != 'true'">
-        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.1.0" />
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.3.1" />
         <PackageReference Include="AIO.Sdk" Version="0.0.6" />
     </ItemGroup>
 
