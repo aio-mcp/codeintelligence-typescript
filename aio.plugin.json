@@ -1,0 +1,54 @@
+{
+  "id": "aio.code-intelligence.typescript",
+  "name": "AIO Code Intelligence — TypeScript",
+  "version": "1.0.0",
+  "description": "TypeScript language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, project inspection, structured compiler diagnostics and focused TypeScript engineering guidance.",
+  "publisher": "aio-plugins",
+  "sdkVersion": "1.0.0",
+  "entryAssembly": "AioMcp.Plugins.CodeIntelligence.TypeScript.dll",
+  "entryType": "AioMcp.Plugins.CodeIntelligence.TypeScript.TypeScriptPlugin",
+  "dependencies": [
+    {
+      "id": "aio.code-intelligence",
+      "version": ">=1.1.0",
+      "optional": false
+    }
+  ],
+  "permissions": [
+    "FileSystemRead",
+    "ProcessExecution"
+  ],
+  "contributions": {
+    "categories": [
+      "software.typescript-engineering"
+    ],
+    "capabilities": [
+      "codeintelligence.typescript.project.inspect",
+      "codeintelligence.typescript.diagnostics"
+    ],
+    "skills": [
+      "typescript-engineering",
+      "typescript-solid",
+      "typescript-dry",
+      "typescript-kiss",
+      "typescript-yagni",
+      "typescript-architecture",
+      "typescript-project-structure",
+      "typescript-api-design",
+      "typescript-language-and-types",
+      "typescript-collections-and-iterators",
+      "typescript-errors-and-resources",
+      "typescript-async",
+      "typescript-concurrency",
+      "typescript-modules-and-dependencies",
+      "typescript-testing",
+      "typescript-performance",
+      "typescript-memory-management",
+      "typescript-static-analysis",
+      "typescript-code-quality",
+      "typescript-security",
+      "typescript-build-and-ci",
+      "typescript-technical-debt"
+    ]
+  }
+}

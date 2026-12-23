@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AioMcp.Plugins.CodeIntelligence.TypeScript.csproj" />
+  <Project Path="tests\AioMcp.Plugins.CodeIntelligence.TypeScript.Tests\AioMcp.Plugins.CodeIntelligence.TypeScript.Tests.csproj" />
+</Solution>
